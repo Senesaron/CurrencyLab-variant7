@@ -1,5 +1,5 @@
 namespace Lab.Implementations
 {
     // Тестируемая версия. В ветках ai-version-2 и ai-version-3 меняется только базовый класс.
-    public class CurrencyConverter : GenCode1.CurrencyConverterGen1 { }
+    public class CurrencyConverter : GenCode3.CurrencyConverterGen3 { }
 }

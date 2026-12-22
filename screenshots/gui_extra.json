@@ -1,0 +1,30 @@
+{
+  "M1": {
+    "report": "Операций: 2",
+    "count": 2,
+    "lines": [
+      "uia_controls.ListItemWrapper - '5.00 USD -> 450.00 RUB', ListItem",
+      "uia_controls.ListItemWrapper - '5.00 USD -> 450.00 RUB', ListItem"
+    ]
+  },
+  "M2": {
+    "focus_order": [
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe",
+      "err:Neither GUI element (wrapper) nor wrappe"
+    ],
+    "report": "Операций: 1",
+    "lines": [
+      "uia_controls.ListItemWrapper - '7.00 USD -> 630.00 RUB', ListItem"
+    ],
+    "size": [
+      650,
+      671
+    ]
+  }
+}

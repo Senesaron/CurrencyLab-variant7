@@ -1,0 +1,2 @@
+spec_path: spec/converter.yaml
+output_dir: tests/Module.Tests

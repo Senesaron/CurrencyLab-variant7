@@ -1,0 +1,40 @@
+module: CurrencyConverter
+requirements:
+  FR-1: "Конвертация: сумма * курс(from) / курс(to), округление до 2 знаков (от нуля); код валюты без учёта регистра и пробелов"
+  FR-2: "Сумма вне диапазона 0..1e9, пустой или неизвестный код -> ArgumentException"
+  FR-3: "SetRate: курс в диапазоне (0; 1e6], курс RUB неизменяем, иначе ArgumentException"
+  FR-4: "Успешная конвертация добавляется в историю"
+  NFR-1: "Ошибочная операция не меняет состояние"
+methods:
+  - name: Convert
+    req: [FR-1, FR-4]
+    signature: "decimal Convert(decimal amount, string from, string to)"
+    pre: "0 <= amount <= 1e9 && from, to - известные валюты"
+    post: "result == round(amount * rate[from] / rate[to], 2)"
+    cases:
+      - {id: UsdToRub, inputs: ["100", "USD", "RUB"], expected: "9000"}
+      - {id: EurToUsd, inputs: ["10", "EUR", "USD"], expected: "11.11"}
+      - {id: Zero, inputs: ["0", "USD", "EUR"], expected: "0"}
+      - {id: Midpoint, inputs: ["0.05", "CNY", "RUB"], expected: "0.63"}
+      - {id: LowerCase, inputs: ["1", "usd", "rub"], expected: "90"}
+      - {id: MaxAmount, inputs: ["1000000000", "RUB", "RUB"], expected: "1000000000"}
+  - name: ConvertInvalid
+    req: [FR-2, NFR-1]
+    signature: "decimal Convert(decimal amount, string from, string to)"
+    pre: "нарушено"
+    post: "ArgumentException, история не изменилась"
+    cases:
+      - {id: Negative, inputs: ["-1", "USD", "RUB"], throws: ArgumentException}
+      - {id: TooLarge, inputs: ["1000000001", "USD", "RUB"], throws: ArgumentException}
+      - {id: Unknown, inputs: ["1", "ABC", "RUB"], throws: ArgumentException}
+      - {id: EmptyCode, inputs: ["1", "USD", " "], throws: ArgumentException}
+      - {id: NullCode, inputs: ["1", null, "RUB"], throws: ArgumentException}
+  - name: SetRateInvalid
+    req: [FR-3, NFR-1]
+    signature: "void SetRate(string code, decimal rateToRub)"
+    pre: "нарушено"
+    post: "ArgumentException"
+    cases:
+      - {id: ZeroRate, inputs: ["USD", "0"], throws: ArgumentException}
+      - {id: NegativeRate, inputs: ["USD", "-5"], throws: ArgumentException}
+      - {id: ChangeRub, inputs: ["RUB", "2"], throws: ArgumentException}

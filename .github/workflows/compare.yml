@@ -1,0 +1,48 @@
+name: Comparative Test Report
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test AI Version ${{ matrix.v }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false      # падение одной версии не отменяет остальные
+      matrix:
+        v: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ai-version-${{ matrix.v }}   # ветка нужной версии
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test tests/Module.Tests/Module.Tests.csproj --logger "trx;LogFileName=results.trx"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-v${{ matrix.v }}
+          path: tests/Module.Tests/TestResults/results.trx
+
+  integration:
+    name: Integration tests (Gen1-Gen3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test IntegrationTests/IntegrationTests.csproj --logger "console;verbosity=normal"
+
+  report:
+    name: Summary report
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - run: python3 scripts/summary.py results >> "$GITHUB_STEP_SUMMARY"

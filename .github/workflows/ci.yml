@@ -1,0 +1,30 @@
+name: .NET CI Pipeline (NUnit)
+
+on:
+  push:                # автозапуск при загрузке кода
+    branches: [ main, develop, ai-version-1, ai-version-2, ai-version-3 ]
+  pull_request:
+  workflow_dispatch:   # ручной запуск кнопкой Run workflow
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyyaml
+      - name: Generate tests from specification
+        run: python generator/gen_tests.py --config config.yaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet test tests/Module.Tests/Module.Tests.csproj --logger "trx;LogFileName=results.trx" --logger "console;verbosity=detailed"
+      - name: Upload results
+        if: always()   # сохраняем отчёт и при упавших тестах
+        uses: actions/upload-artifact@v4
+        with:
+          name: nunit-results-${{ github.ref_name }}
+          path: '**/TestResults/*.trx'

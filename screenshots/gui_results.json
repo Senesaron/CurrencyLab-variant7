@@ -1,0 +1,94 @@
+[
+  {
+    "shot": "S0_main",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S0_main.png",
+    "result": "",
+    "error": "",
+    "report": "История пуста.",
+    "history_count": 0
+  },
+  {
+    "shot": "S1_result",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S1_result.png",
+    "result": "Результат: 9000.00 RUB",
+    "error": "Результат: 9000.00 RUB",
+    "report": "Операций: 1",
+    "history_count": 1
+  },
+  {
+    "shot": "S1_cleared",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S1_cleared.png",
+    "result": "",
+    "error": "",
+    "report": "История пуста.",
+    "history_count": 0
+  },
+  {
+    "s2_step": 0,
+    "input": "",
+    "result": "",
+    "error": "Введите число, например 100 или 10,5",
+    "report": "История пуста.",
+    "history_count": 0,
+    "history_first": ""
+  },
+  {
+    "s2_step": 1,
+    "input": "abc",
+    "result": "",
+    "error": "Введите число, например 100 или 10,5",
+    "report": "История пуста.",
+    "history_count": 0,
+    "history_first": ""
+  },
+  {
+    "s2_step": 2,
+    "input": "-1",
+    "result": "",
+    "error": "Недопустимая сумма",
+    "report": "История пуста.",
+    "history_count": 0,
+    "history_first": ""
+  },
+  {
+    "shot": "S2_error",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S2_error.png",
+    "result": "",
+    "error": "Неизвестная валюта: ABC",
+    "report": "История пуста.",
+    "history_count": 0
+  },
+  {
+    "shot": "S3_rate",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S3_rate.png",
+    "result": "Результат: 160.00 RUB",
+    "error": "Результат: 160.00 RUB",
+    "report": "Операций: 1",
+    "history_count": 1
+  },
+  {
+    "s3_rub_rate": {
+      "result": "",
+      "error": "Курс RUB изменить нельзя",
+      "report": "Операций: 1",
+      "history_count": 1,
+      "history_first": "uia_controls.ListItemWrapper - '2.00 USD -> 160.00 RUB', ListItem"
+    }
+  },
+  {
+    "shot": "S4_comma",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S4_comma.png",
+    "result": "Результат: 1050.00 RUB",
+    "error": "Результат: 1050.00 RUB",
+    "report": "Операций: 2",
+    "history_count": 2
+  },
+  {
+    "shot": "S5_history100",
+    "path": "C:\\Users\\Huawei\\Downloads\\CurrencyLab_variant7_work\\screenshots\\S5_history100.png",
+    "result": "Результат: 80.00 RUB",
+    "error": "Результат: 80.00 RUB",
+    "report": "Операций: 100",
+    "history_count": 100
+  }
+]
